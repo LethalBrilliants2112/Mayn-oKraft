@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#1d2b1f">
+<title>Mayn'oKraft</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%234d9a3d'/%3E%3Crect x='13' y='16' width='6' height='13' fill='%236b4423'/%3E%3Ccircle cx='16' cy='12' r='9' fill='%232f7a30'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="game"></canvas>
+
+<!-- layar awal -->
+<div id="menu">
+  <div class="card">
+    <h1>Mayn'o<span>Kraft</span></h1>
+    <p class="sub">Survival 2D multiplayer · kumpulkan bahan · bertahan hidup di malam hari</p>
+    <input id="name" maxlength="14" placeholder="Nama pemain" autocomplete="off">
+    <button id="btnMulti" class="big">🌐 Multiplayer</button>
+    <button id="btnSolo" class="big alt">🎮 Main Solo</button>
+    <p id="menuMsg" class="note"></p>
+    <details>
+      <summary>Cara bermain</summary>
+      <ul>
+        <li><b>Joystick kiri</b> / WASD: bergerak. <b>Shift</b>: lari.</li>
+        <li><b>✊ Pukul</b> (Spasi / klik kiri): tebang pohon, tambang, serang. Tangan kosong hanya bisa menebang pohon.</li>
+        <li><b>🖐 Pakai</b> (E / klik kanan): makan, pasang blok, buka peti. Tahan dengan ember besi di depan sapi 5 detik untuk memerah susu.</li>
+        <li><b>💧 Minum</b> (Q): hadap ke sungai. <b>🔨 Crafting</b> (C), <b>🎒 Tas</b> (I), angka 1-8 pilih slot.</li>
+        <li>Malam hari musuh bermunculan (terbanyak di hutan). Cari <b>mineshaft</b> untuk masuk gua, dan <b>woodland mansion</b> di hutan aneh yang berwarna putih.</li>
+      </ul>
+    </details>
+  </div>
+</div>
+
+<!-- HUD -->
+<div id="hud" class="hidden">
+  <div id="bars">
+    <div class="bar hp"><i id="bHp"></i><span id="tHp"></span></div>
+    <div class="bar food"><i id="bFood"></i><span>🍖</span></div>
+    <div class="bar water"><i id="bWater"></i><span>💧</span></div>
+  </div>
+  <div id="clock"><span id="clockIcon">☀️</span> <b id="clockDay">Hari 1</b> <small id="clockT"></small></div>
+  <div id="where"></div>
+  <div id="info"></div>
+  <canvas id="mini" width="120" height="120"></canvas>
+  <div id="toasts"></div>
+  <div id="hotbar"></div>
+  <div id="stick"><div id="knob"></div></div>
+  <div id="btns">
+    <button id="bHit" class="rb hit">✊<small>Pukul</small></button>
+    <button id="bUse" class="rb use">🖐<small>Pakai</small></button>
+    <button id="bDrink" class="rb drink">💧<small>Minum</small></button>
+    <button id="bCraft" class="rb sm">🔨<small>Craft</small></button>
+    <button id="bBag" class="rb sm">🎒<small>Tas</small></button>
+    <button id="bRun" class="rb sm">🏃<small>Lari</small></button>
+  </div>
+  <div id="milk" class="hidden"><i></i></div>
+  <div id="hurt"></div>
+</div>
+
+<!-- panel tas & crafting -->
+<div id="panel" class="hidden">
+  <div class="card wide">
+    <div class="tabs"><button id="tabBag">🎒 Tas</button><button id="tabCraft">🔨 Crafting</button><button id="closeP" class="x">✕</button></div>
+    <div id="bagView"><div id="bagGrid"></div><p class="note">Ketuk slot lalu ketuk slot lain untuk menukar. Slot 1-8 ada di hotbar.</p><button id="trash" class="small">🗑 Buang item terpilih</button></div>
+    <div id="craftView" class="hidden"><div id="recipes"></div></div>
+  </div>
+</div>
+
+<!-- layar mati -->
+<div id="dead" class="hidden"><div class="card"><h2>Kamu mati 💀</h2><p id="deadBy"></p><button id="btnRespawn" class="big">Hidup lagi</button></div></div>
+
+<script src="shared/data.js"></script>
+<script src="shared/worldgen.js"></script>
+<script src="shared/mansion.js"></script>
+<script src="shared/game.js"></script>
+<script src="shared/mobs.js"></script>
+<script src="sprites.js"></script>
+<script src="client.js"></script>
+</body>
+</html>
